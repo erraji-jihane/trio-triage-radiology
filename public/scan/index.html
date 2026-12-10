@@ -137,7 +137,7 @@
   <div class="form">
     <div class="dept">Emergency Department · Imaging</div>
     <h2>Submit a scan</h2>
-    <p class="hint">Pick the patient, attach the scan picture, send. Everything else is automatic.</p>
+    <p class="hint">Pick the patient, attach the scan picture, send. Everything else is automatic.<br>Demo only: the AI pre-read backend is offline, so scans are not sent.</p>
 
     <div class="block">
       <label>Patient (live from the ER queue) <span class="req">*</span></label>
@@ -347,7 +347,7 @@ document.getElementById("send").addEventListener("click", async () => {
     if (!res.ok) throw new Error("HTTP " + res.status);
     show(true, "✓ Scan sent for " + payload.name + " — AI report will appear on the ER dashboard in a few seconds (room " + assignedRoom + ", " + assignedDoctor + ").");
   } catch (e) {
-    show(false, "Could not reach the TRIO webhook (" + e.message + "). Check the WEBHOOK_URL in this file.");
+    show(false, "Not sent: the TRIO-SCAN automation is offline (" + e.message + "). It ran on ABA Technology's Fusion AI platform, which this demo no longer has access to.");
   }
   btn.disabled = false; btn.textContent = "Send scan for AI pre-read";
 });

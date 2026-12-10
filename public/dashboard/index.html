@@ -572,7 +572,7 @@ async function tick() {
     let p, r, a, d, s;
     if (demoMode) {
       ({ patients: p, rooms: r, alerts: a, doctors: d, scans: s } = DEMO);
-      dot.className = "dot demo"; txt.textContent = "DEMO MODE — paste CSV links to go live";
+      dot.className = "dot demo"; txt.textContent = "DEMO MODE — sample patients";
     } else {
       [p, r, a, d, s] = await Promise.all([
         CSV.patients ? fetchTab(CSV.patients, "patient_id") : [],
