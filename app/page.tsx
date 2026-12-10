@@ -165,7 +165,8 @@ export default function Home() {
               </button>
 
               {status === "success" && <StatusNote color="calm" text="Patient registered. Chart has been opened." />}
-              {status === "error" && <StatusNote color="urgent" text="Could not save. Check the connection and try again." />}
+              {status === "error" && <StatusNote color="urgent" text="Not saved: the triage automation is offline. It ran on ABA Technology's Fusion AI platform, which this demo no longer has access to." />}
+              {status === "idle" && <p className="mt-4 text-xs leading-5 text-[#577083]">Demo only: the triage backend is offline, so patients are not saved.</p>}
             </form>
           </div>
         </div>

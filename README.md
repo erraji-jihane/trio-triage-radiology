@@ -2,6 +2,9 @@
 
 **Live demo:** [Patient intake](https://aiss-trio-hackathon-mjhp.vercel.app/) · [Scan intake](https://aiss-trio-hackathon-mjhp.vercel.app/scan) · [ER dashboard](https://aiss-trio-hackathon-mjhp.vercel.app/dashboard)
 
+> [!NOTE]
+> **The backend is offline.** The triage and scan automations ran on ABA Technology's Fusion AI platform, and our access to it has ended. The three pages still load, and the scan intake and ER dashboard still show sample patients, but registering a patient or sending a scan no longer goes through. The automations lived in Fusion, not in this repo, so this code alone cannot bring them back.
+
 An AI-assisted emergency-department workflow for radiology: patients are triaged from their symptoms at intake, routed to an imaging room and a radiologist, and their scans get an AI pre-read before a doctor looks at them.
 
 Built in a team of five at the **Fusion AI Hackathon** (AUI AI Summer School 2026), with ABA Technology and the Afretec Network.
@@ -51,7 +54,7 @@ One Next.js app serves all three pages, linked by a switcher at the bottom of ea
 | Scan intake | `/scan` | [open](https://aiss-trio-hackathon-mjhp.vercel.app/scan) |
 | ER dashboard | `/dashboard` | [open](https://aiss-trio-hackathon-mjhp.vercel.app/dashboard) |
 
-The scan intake and the dashboard run on sample patients until the published-CSV links of the TRIO-DB tabs are pasted into their config. Submitting a patient or a scan needs the automations' webhooks.
+The scan intake and the dashboard run on sample patients until the published-CSV links of the TRIO-DB tabs are pasted into their config. Submitting a patient or a scan needs the automations' webhooks, which are offline (see the note at the top).
 
 ```bash
 npm install
