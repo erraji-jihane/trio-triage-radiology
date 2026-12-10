@@ -3,7 +3,7 @@
 **Live demo:** [Patient intake](https://aiss-trio-hackathon-mjhp.vercel.app/) · [Scan intake](https://aiss-trio-hackathon-mjhp.vercel.app/scan) · [ER dashboard](https://aiss-trio-hackathon-mjhp.vercel.app/dashboard)
 
 > [!NOTE]
-> **The backend is offline.** The triage and scan automations ran on ABA Technology's Fusion AI platform, and our access to it has ended. The three pages still load, and the scan intake and ER dashboard still show sample patients, but registering a patient or sending a scan no longer goes through. The automations lived in Fusion, not in this repo, so this code alone cannot bring them back.
+> **The backend is offline.** The triage and scan automations ran on ABA Technology's Fusion AI platform, and our access to it has ended. The three pages still load, and the scan intake and ER dashboard still show sample patients, but registering a patient or sending a scan no longer goes through. The automations lived in Fusion, not in this repo, so this code alone cannot bring them back. I'm planning to rebuild them in n8n soon so the live demo works again.
 
 An AI-assisted emergency-department workflow for radiology: patients are triaged from their symptoms at intake, routed to an imaging room and a radiologist, and their scans get an AI pre-read before a doctor looks at them.
 
