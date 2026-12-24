@@ -440,7 +440,7 @@ const sevColor = s => {
 const isFlagged = v => String(v || "").trim().toLowerCase() === "true";
 const fmtTime = iso => {
   const d = new Date(iso);
-  return isNaN(d) ? String(iso || "") : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return isNaN(d) ? esc(iso || "") : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 };
 function renderQueue(rows) {
   const sorted = rows.filter(r => r[0]).slice().sort((a,b) => Number(b[5]) - Number(a[5]));
@@ -452,7 +452,7 @@ function renderQueue(rows) {
   for (const r of sorted) {
     const cls = catClass(r[6]);
     html += `<tr>
-      <td class="score">${r[5] ?? ""}<div class="scorebar"><i style="width:${Math.min(100, Number(r[5])||0)}%;background:${catColor(cls)}"></i></div></td>
+      <td class="score">${esc(r[5] ?? "")}<div class="scorebar"><i style="width:${Math.min(100, Number(r[5])||0)}%;background:${catColor(cls)}"></i></div></td>
       <td class="name">${esc(r[1] || r[0])}</td>
       <td title="${esc(r[7]||"")}">${esc(r[3] || "")}</td>
       <td>${esc(r[4] || "")}</td>
@@ -478,7 +478,7 @@ function renderScans(rows) {
     const flag = isFlagged(r[8]);
     const hasImg = !!(r[10] && String(r[10]).length > 40);
     html += `<tr onclick="openScan(${idx})" title="Open scan viewer">
-      <td class="score">${r[7] ?? ""}<div class="scorebar"><i style="width:${Math.min(100, Number(r[7])||0)}%;background:${sevColor(sev)}"></i></div></td>
+      <td class="score">${esc(r[7] ?? "")}<div class="scorebar"><i style="width:${Math.min(100, Number(r[7])||0)}%;background:${sevColor(sev)}"></i></div></td>
       <td class="name">${esc(r[0])}${hasImg ? '<span class="camico">📷</span>' : ''}<div style="font-size:11px;color:var(--muted);font-weight:400">${esc(r[2] || "")}</div></td>
       <td>${esc(r[1] || "")}</td>
       <td class="findings" title="${esc((r[3]||"") + (r[6] ? " — Reco: " + r[6] : ""))}">${esc(r[3] || "")}</td>
@@ -505,7 +505,7 @@ function openScan(i) {
   const flag = isFlagged(r[8]);
   const src = imgSrcFrom(r[10]);
   document.getElementById("modalImg").innerHTML = src
-    ? `<img src="${src}" alt="scan image" onclick="this.classList.toggle('zoom')">`
+    ? `<img src="${esc(src)}" alt="scan image" onclick="this.classList.toggle('zoom')">`
     : `<div class="noimg">No scan image attached for this report.<br>Upload one from the T.R.I.O Scan Intake page.</div>`;
   document.getElementById("modalInfo").innerHTML = `
     <h3>${esc(r[0])} — ${esc(r[1] || "scan")}</h3>

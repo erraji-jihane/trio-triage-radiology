@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readEntry } from "../../../lib/validate";
 
 // Set in .env.local (dev) or the Vercel project settings (prod). Never commit it:
 // anyone with this URL can trigger the triage automation and its alerts.
@@ -11,17 +12,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    const newEntry = await request.json();
+    const { value, error } = readEntry(await request.json().catch(() => null));
+    if (error !== undefined) return NextResponse.json({ error }, { status: 400 });
 
     const response = await fetch(WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: newEntry.fullName,
-        cin: newEntry.cin,
-        symptoms: newEntry.symptoms,
-        arrival_mode: newEntry.arrivalMode
-      })
+      body: JSON.stringify(value),
     });
 
     // fetch only throws on network errors, so a 4xx/5xx from the automation

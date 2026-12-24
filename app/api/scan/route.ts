@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readScan } from "../../../lib/validate";
 
 // Webhook of the TRIO-SCAN automation, used by the scan intake page (/scan).
 // Set in .env.local (dev) or the Vercel project settings (prod). Never commit it.
@@ -10,11 +11,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "TRIO_SCAN_WEBHOOK_URL is not configured" }, { status: 500 });
   }
 
+  const { value, error } = readScan(await request.json().catch(() => null));
+  if (error !== undefined) return NextResponse.json({ error }, { status: 400 });
+
   try {
     const response = await fetch(SCAN_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(await request.json()),
+      body: JSON.stringify(value),
     });
 
     // The automation may answer with JSON or plain text; pass either back with its status.
